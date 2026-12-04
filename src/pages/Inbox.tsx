@@ -20,10 +20,10 @@ function InboxInner() {
       <div className="space-y-1">
         {(list ?? []).map((c) => (
           <button key={c.conversationId} onClick={() => setSel(c.conversationId)}
-            className={`w-full rounded-lg border p-2 text-left ${sel === c.conversationId ? "border-brand bg-white" : "bg-white/60"}`}>
+            className={`w-full rounded-lg border p-2 text-left ${sel === c.conversationId ? "border-brand bg-surface" : "bg-surface/60"}`}>
             <div className="flex items-center justify-between">
               <span className="text-sm font-medium">{c.contactName}</span>
-              {c.unread > 0 && <span className="rounded-full bg-brand px-1.5 text-xs text-white">{c.unread}</span>}
+              {c.unread > 0 && <span className="rounded-full bg-brand px-1.5 text-xs text-on-brand">{c.unread}</span>}
             </div>
             <p className="truncate text-xs text-ink-soft">{c.mode === "human" ? "👤 " : "🤖 "}{c.preview}</p>
           </button>
@@ -76,7 +76,7 @@ function Thread({ conversationId }: { conversationId: Id<"conversations"> }) {
       <div className="flex-1 space-y-2 overflow-y-auto">
         {data.messages.map((m) => (
           <div key={m.id} className={`flex ${m.direction === "out" ? "justify-end" : ""}`}>
-            <div className={`max-w-[75%] rounded-lg px-3 py-1.5 text-sm ${m.direction === "out" ? (m.status === "failed" ? "bg-danger-wash" : m.source === "ai" ? "bg-brand-wash" : "bg-ink text-white") : "bg-ground"}`}>
+            <div className={`max-w-[75%] rounded-lg px-3 py-1.5 text-sm ${m.direction === "out" ? (m.status === "failed" ? "bg-danger-wash" : m.source === "ai" ? "bg-brand-wash" : "bg-ink text-ground") : "bg-ground"}`}>
               {m.text ?? `[${m.kind}]`}
               <div className="mt-0.5 text-[10px] opacity-60">{m.direction === "out" ? m.source : ""} {fmtTime(m.at)}{m.status === "failed" ? ` · falló: ${m.error ?? ""}` : ""}</div>
             </div>

@@ -22,7 +22,7 @@ export function SignIn() {
   }
 
   return (
-    <div className="mx-auto mt-24 max-w-sm rounded-xl border bg-white p-6 shadow-sm">
+    <div className="mx-auto mt-24 max-w-sm rounded-xl border bg-surface p-6 shadow-card">
       <h1 className="mb-4 text-xl font-semibold">vendebot</h1>
       <form onSubmit={onSubmit} className="space-y-3">
         {mode === "signUp" && (
@@ -34,7 +34,7 @@ export function SignIn() {
         <input className="w-full rounded border px-3 py-2" type="password" placeholder="Contraseña" required
           minLength={8} value={password} onChange={(e) => setPassword(e.target.value)} />
         {error && <p className="text-sm text-danger">{error}</p>}
-        <button disabled={busy} className="w-full rounded bg-ink py-2 text-white disabled:opacity-50">
+        <button disabled={busy} className="w-full rounded bg-brand py-2 text-on-brand hover:bg-brand-strong disabled:opacity-50">
           {mode === "signIn" ? "Entrar" : "Crear cuenta"}
         </button>
       </form>

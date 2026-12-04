@@ -2,23 +2,28 @@
 @import "@xyflow/react/dist/style.css";
 
 /*
- * Design tokens. One family (Onest), a cool neutral ground, a single cobalt accent for actions.
+ * Design tokens (palette from the ui-ux-pro-max "AI-Native UI" direction: violet brand, cyan accent).
+ * Components use semantic tokens only; dark mode overrides the same tokens below.
  * Channel colors appear only on channel badges; block colors on the flow canvas encode the block type.
  */
 @theme {
   --font-sans: "Onest", ui-sans-serif, system-ui, sans-serif;
 
-  --color-ground: #f4f5f8;
+  --color-ground: #f7f5fc;
   --color-surface: #ffffff;
-  --color-ink: #12182b;
-  --color-ink-soft: #4a5268;
-  --color-ink-faint: #737b92;
-  --color-line: #e1e4ec;
-  --color-line-strong: #c9cedb;
+  --color-ink: #1e1b4b;
+  --color-ink-soft: #4b5072;
+  --color-ink-faint: #6b7090;
+  --color-line: #e4dff2;
+  --color-line-strong: #cbc4e2;
 
-  --color-brand: #2447d6;
-  --color-brand-strong: #1a37ad;
-  --color-brand-wash: #e8edfd;
+  --color-brand: #6d28d9;
+  --color-brand-strong: #5b21b6;
+  --color-brand-wash: #f1ebfe;
+  --color-on-brand: #ffffff;
+
+  --color-accent: #0e7490;
+  --color-accent-wash: #e0f4f8;
 
   --color-ok: #14753f;
   --color-ok-wash: #e3f5ea;
@@ -31,15 +36,62 @@
   --color-whatsapp: #0f7a43;
 
   /* block types on the flow canvas */
-  --color-blk-message: #2447d6;
+  --color-blk-message: #6d28d9;
   --color-blk-ask: #0e7490;
   --color-blk-filter: #a16207;
-  --color-blk-ai: #6d3fd0;
+  --color-blk-ai: #a21caf;
   --color-blk-action: #475569;
   --color-blk-wait: #64748b;
   --color-blk-handoff: #b4233a;
+
+  --radius-card: 0.75rem;
+  --shadow-card: 0 1px 2px rgb(30 27 75 / 0.05), 0 4px 14px -6px rgb(30 27 75 / 0.08);
+  --shadow-pop: 0 8px 28px -8px rgb(109 40 217 / 0.35);
 }
 
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-ground: #0f0d1f;
+    --color-surface: #1a1730;
+    --color-ink: #edeafb;
+    --color-ink-soft: #b3aed0;
+    --color-ink-faint: #8f8aaf;
+    --color-line: #2c2850;
+    --color-line-strong: #433e70;
+
+    --color-brand: #a78bfa;
+    --color-brand-strong: #c4b5fd;
+    --color-brand-wash: #2a2250;
+    --color-on-brand: #1e1b4b;
+
+    --color-accent: #22d3ee;
+    --color-accent-wash: #0f2e3a;
+
+    --color-ok: #4ade80;
+    --color-ok-wash: #12301f;
+    --color-warn: #fbbf24;
+    --color-warn-wash: #33260a;
+    --color-danger: #f87171;
+    --color-danger-wash: #3b1517;
+
+    --color-instagram: #f472b6;
+    --color-whatsapp: #4ade80;
+
+    --color-blk-message: #a78bfa;
+    --color-blk-ask: #22d3ee;
+    --color-blk-filter: #fbbf24;
+    --color-blk-ai: #e879f9;
+    --color-blk-action: #94a3b8;
+    --color-blk-wait: #94a3b8;
+    --color-blk-handoff: #fb7185;
+
+    --shadow-card: 0 1px 2px rgb(0 0 0 / 0.4);
+    --shadow-pop: 0 8px 28px -8px rgb(167 139 250 / 0.35);
+    color-scheme: dark;
+  }
+}
+
+button:not(:disabled), [role="switch"], summary, select { cursor: pointer; }
 html { background: var(--color-ground); }
 body { font-family: var(--font-sans); color: var(--color-ink); background: var(--color-ground); font-feature-settings: "tnum" 1; }
 
@@ -50,7 +102,7 @@ body { font-family: var(--font-sans); color: var(--color-ink); background: var(-
 }
 
 /* React Flow tuning */
-.react-flow { --xy-background-color-default: #f8f9fc; --xy-minimap-background-color-default: #ffffff; --xy-edge-stroke-default: var(--color-line-strong); --xy-edge-stroke-width-default: 2; }
+.react-flow { --xy-background-color-default: var(--color-ground); --xy-minimap-background-color-default: var(--color-surface); --xy-edge-stroke-default: var(--color-line-strong); --xy-edge-stroke-width-default: 2; }
 .react-flow__handle { width: 12px; height: 12px; border: 2px solid var(--color-surface); background: var(--color-ink-faint); }
 .react-flow__handle:hover { background: var(--color-brand); }
 .react-flow__node.selected .flow-block { outline: 2px solid var(--color-brand); outline-offset: 2px; }
