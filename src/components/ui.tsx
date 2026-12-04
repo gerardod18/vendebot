@@ -4,7 +4,7 @@ import {
 } from "react";
 
 export function Card({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <div className={`rounded-lg border border-line bg-surface p-4 ${className}`}>{children}</div>;
+  return <div className={`rounded-card border border-line bg-surface p-4 shadow-card ${className}`}>{children}</div>;
 }
 
 export function PageTitle({ title, children }: { title: string; children?: ReactNode }) {
@@ -18,14 +18,14 @@ export function PageTitle({ title, children }: { title: string; children?: React
 
 type Variant = "primary" | "ghost" | "danger";
 const BTN: Record<Variant, string> = {
-  primary: "bg-brand text-white hover:bg-brand-strong",
-  ghost: "border border-line-strong bg-surface text-ink hover:bg-ground",
-  danger: "bg-danger text-white hover:opacity-90",
+  primary: "bg-brand text-on-brand shadow-sm hover:bg-brand-strong active:scale-[0.98]",
+  ghost: "border border-line-strong bg-surface text-ink hover:bg-brand-wash active:scale-[0.98]",
+  danger: "bg-danger text-ground hover:opacity-90 active:scale-[0.98]",
 };
 export function Btn({ variant = "primary", className = "", type = "button", ...p }: ButtonHTMLAttributes<HTMLButtonElement> & { variant?: Variant }) {
   return (
     <button {...p} type={type}
-      className={`inline-flex items-center justify-center gap-1.5 rounded-md px-3.5 py-2 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${BTN[variant]} ${className}`} />
+      className={`inline-flex items-center justify-center gap-1.5 rounded-md px-3.5 py-2 text-sm font-medium transition-[color,background-color,transform] duration-150 disabled:cursor-not-allowed disabled:opacity-50 ${BTN[variant]} ${className}`} />
   );
 }
 
@@ -83,7 +83,7 @@ export function Toggle({ checked, onChange, label, disabled }: { checked: boolea
     <button type="button" role="switch" aria-checked={checked} aria-label={label} disabled={disabled}
       onClick={() => onChange(!checked)}
       className={`relative inline-flex h-6 w-10 shrink-0 items-center rounded-full transition-colors disabled:opacity-50 ${checked ? "bg-brand" : "bg-line-strong"}`}>
-      <span className={`inline-block h-4 w-4 rounded-full bg-white transition-transform ${checked ? "translate-x-5" : "translate-x-1"}`} />
+      <span className={`inline-block h-4 w-4 rounded-full bg-surface shadow-sm transition-transform ${checked ? "translate-x-5" : "translate-x-1"}`} />
     </button>
   );
 }
